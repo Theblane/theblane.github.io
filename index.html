@@ -1,283 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blane Maher</title>
-  <meta name="description" content="Blane Maher — Director of Enterprise Systems. Iowa." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #efebe4;
-      --fg: #1c1917;
-      --muted: #78716c;
-      --rule: #d6d3d1;
-      --accent: #9a3412;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body { height: 100%; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--fg);
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 14px;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 3rem 2rem;
-      background-image:
-        linear-gradient(var(--rule) 1px, transparent 1px),
-        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-      background-size: 56px 56px;
-      background-position: -1px -1px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse at top, transparent 0%, var(--bg) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      min-height: calc(100vh - 6rem);
-      gap: 3rem;
-      animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .meta .accent { color: var(--accent); }
-    .pulse {
-      display: inline-block;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-right: 0.4rem;
-      animation: pulse 2.4s ease-in-out infinite;
-      vertical-align: middle;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    main { padding-top: 1rem; }
-
-    .name {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(3.5rem, 11vw, 7rem);
-      line-height: 0.92;
-      letter-spacing: -0.025em;
-      font-variation-settings: "opsz" 144, "SOFT" 50;
-    }
-
-    .name .dot { color: var(--accent); }
-
-    .bio {
-      max-width: 460px;
-      margin-top: 2rem;
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .bio em {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-weight: 500;
-      color: var(--accent);
-      font-size: 1.05em;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--rule);
-    }
-
-    .stack-item {
-      padding: 1.4rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .stack-link {
-      display: block;
-      text-decoration: none;
-      color: var(--fg);
-      transition: padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s ease;
-    }
-
-    .stack-link:hover {
-      padding-left: 0.85rem;
-      color: var(--accent);
-    }
-
-    .stack-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
-    }
-
-    .stack-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stack-title {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-size: 1.6rem;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .stack-arrow {
-      font-size: 16px;
-      color: var(--muted);
-      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .stack-link:hover .stack-arrow {
-      transform: translateX(8px);
-      color: var(--accent);
-    }
-
-    .stack-edu {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .edu-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .edu-school {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.005em;
-    }
-
-    .edu-degree-text {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .edu-degree-text .date {
-      color: var(--accent);
-    }
-
-    .footer {
-      margin-top: auto;
-      padding-top: 3rem;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 2rem 1.25rem; background-size: 40px 40px; }
-      .stack-item { padding: 1.2rem 0; }
-      .stack-title { font-size: 1.4rem; }
-      .edu-school { font-size: 1.1rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blane Maher | Applied AI, Security &amp; Technical Leadership</title>
+<meta name="description" content="Blane Maher builds applied AI systems, developer tools and enterprise integrations, with a focus on trustworthy technology and technical leadership.">
+<meta name="theme-color" content="#101b24">
+<meta property="og:title" content="Blane Maher | Applied AI &amp; Technical Leadership">
+<meta property="og:description" content="Selected engineering work in AI, developer tooling, geospatial analytics and enterprise systems.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;--ink:#101b24;--paper:#f5f6f1;--white:#fff;--muted:#4b5c63;--line:#cbd4cf;--accent:#006c60;--mint:#a9f1d9;--dark:#172832;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #007e70;outline-offset:5px}.hero a:focus-visible,footer a:focus-visible{outline-color:var(--mint)}.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}.skip{position:absolute;left:16px;top:-100px;padding:12px;background:white;color:var(--ink);z-index:10}.skip:focus{top:10px}
+header{border-bottom:1px solid #34454a;background:var(--ink);color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}.brand{font-size:16px;font-weight:750;letter-spacing:-.025em;text-decoration:none;display:inline-flex;align-items:center;gap:11px}.mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #83a29e;border-radius:8px;color:var(--mint);font:12px var(--mono)}nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px}nav a{font-size:13px;text-decoration:none;color:#d9e5e1;font-weight:600}nav a:hover{color:var(--mint)}.hero{background:var(--ink);color:#fff;padding:84px 0 74px;position:relative;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:65px;align-items:center}.eyebrow,.kicker,.micro{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.12em}.eyebrow{color:var(--mint);margin:0 0 24px;display:flex;align-items:center;gap:10px}.eyebrow::before{content:"";width:8px;height:8px;background:var(--mint);border-radius:50%}.hero h1{font-size:clamp(3rem,6.2vw,5.65rem);letter-spacing:-.065em;line-height:1.01;margin:0 0 26px;font-weight:750;max-width:760px}.hero h1 span{color:var(--mint)}.hero p.intro{color:#c5d4d4;max-width:650px;font-size:clamp(1rem,1.8vw,1.17rem);margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid #6e8787;border-radius:7px;text-decoration:none;font-weight:700;font-size:14px;gap:10px}.primary{background:var(--mint);color:var(--ink);border-color:var(--mint)}.primary:hover{background:#d4ffed}.secondary:hover{background:#253b43}.signal{background:#16262e;border:1px solid #385052;border-radius:14px;padding:25px;position:relative;overflow:hidden}.signal:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#83a29e0c 1px,transparent 1px),linear-gradient(90deg,#83a29e0c 1px,transparent 1px);background-size:24px 24px}.signal>*{position:relative}.signal .micro{color:#a1bdb9;display:flex;justify-content:space-between;gap:10px}.signal .micro span:last-child{color:var(--mint)}.signal h2{font-size:20px;letter-spacing:-.03em;margin:24px 0 16px}.signal-row{display:grid;grid-template-columns:36px 1fr;align-items:start;gap:13px;border-top:1px solid #3a5153;padding:19px 0}.signal-row:last-child{padding-bottom:0}.signal-row b{font:12px var(--mono);color:var(--mint);padding-top:5px}.signal-row strong{display:block;font-size:15px}.signal-row small{display:block;color:#b9cfca;font-size:13px;line-height:1.5;margin-top:4px}.proof{background:#e2eee7;border-bottom:1px solid var(--line)}.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.proof-item{padding:24px 22px;border-left:1px solid #c3d4cb}.proof-item:first-child{border-left:0;padding-left:0}.proof-item strong{display:block;font-size:clamp(1.2rem,2vw,1.65rem);letter-spacing:-.045em;line-height:1.2}.proof-item span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+section{scroll-margin-top:24px}.section{padding:74px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:30px}.kicker{color:var(--accent);margin:0 0 9px}.section h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.05em;line-height:1.1;margin:0}.section-head>p{max-width:390px;margin:0;color:var(--muted);font-size:15px}.case{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:0 0 22px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.case-visual{padding:30px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--dark);color:white;position:relative}.case-visual .micro{color:#a9cbc1}.case-visual.tacta{background:#183c39}.case-visual.geo{background:#343c4c}.case-visual.geo .micro{color:#d4e0f4}.diagram{border:1px solid #6b8886;border-radius:9px;padding:14px;display:grid;gap:7px;background:#101b2455}.node{font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;background:#ffffff0c;border:1px solid #8eaaa15c;border-radius:5px}.node small{font:10px var(--mono);color:#c6e4da;text-align:right}.node-arrow{color:#a9f1d9;font:13px var(--mono);text-align:center;line-height:1}.visual-caption{font:11px/1.5 var(--mono);color:#c4d7d2;margin:0}.case-content{padding:32px 36px;min-width:0}.case-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.case-type{color:var(--accent);font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.075em}.state{border:1px solid #cedbd4;border-radius:4px;background:#edf3ef;padding:3px 7px;color:#324a42;font-size:11px;font-weight:650}.case h3{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.15;letter-spacing:-.045em;margin:0 0 12px}.case .lead{font-size:16px;color:var(--muted);margin:0 0 20px}.case dl{display:grid;gap:12px;margin:0 0 18px}.case dt{font-size:12px;color:var(--accent);font-weight:750;margin-bottom:3px}.case dd{margin:0;font-size:14px;line-height:1.6}.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:20px 0 14px}.tags li{font:11px var(--mono);border:1px solid #d9e1dc;background:#f4f7f4;padding:5px 8px;border-radius:4px}.source{font-size:13px;font-weight:700;color:var(--accent);display:inline-block;margin:5px 13px 0 0}.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.focus{background:#e9eee9;border-block:1px solid var(--line)}.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.focus-card{background:var(--paper);border:1px solid var(--line);padding:25px;border-radius:11px}.focus-card .index{font:12px var(--mono);color:var(--accent)}.focus-card h3{font-size:20px;letter-spacing:-.035em;margin:14px 0 8px}.focus-card p{font-size:14px;color:var(--muted);margin:0}.credentials{display:grid;grid-template-columns:1fr 1fr;gap:42px}.credentials h3{font-size:21px;letter-spacing:-.025em;margin:0 0 15px}.credentials p{color:var(--muted);margin:0 0 16px}.scope{list-style:none;padding:0;margin:0;display:grid;gap:10px}.scope li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.scope li strong{display:block;color:var(--ink)}.education{margin:0;padding:0;list-style:none}.education li{padding:13px 0;border-top:1px solid var(--line)}.education strong{display:block;font-size:16px;letter-spacing:-.02em}.education span{font-size:14px;color:var(--muted);display:block}.education time{font:11px var(--mono);color:var(--accent)}footer{background:var(--ink);color:white;padding:53px 0 24px}footer .contact{display:flex;align-items:end;justify-content:space-between;gap:30px;padding-bottom:38px;border-bottom:1px solid #3c5051}footer h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.15;margin:8px 0 12px}footer p{color:#c4d4d1;margin:0;max-width:620px}footer .kicker{color:var(--mint)}.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:21px;color:#acc0bd;font:11px var(--mono)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:35px}.signal{max-width:600px}.case{grid-template-columns:1fr}.case-visual{min-height:0;gap:18px}.diagram{max-width:550px}.section-head{align-items:start;flex-direction:column;gap:12px}.focus-grid{grid-template-columns:1fr}.focus-card{padding:22px}.credentials{gap:30px}footer .contact{align-items:start;flex-direction:column}}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}header .wrap{align-items:start;flex-direction:column;gap:12px;padding:15px 0}nav{gap:15px}nav a{font-size:12px}.hero{padding:54px 0 44px}.hero h1{font-size:clamp(2.65rem,12vw,4rem)}.eyebrow{font-size:10px}.signal{padding:19px}.proof .wrap{grid-template-columns:1fr}.proof-item,.proof-item:first-child{border:0;border-top:1px solid #c3d4cb;padding:13px 0}.proof-item:first-child{border-top:0}.proof-item strong{font-size:1.25rem}.proof-item span{margin-top:3px}.section{padding:49px 0}.case-content{padding:24px 20px}.case-visual{padding:21px 20px}.credentials{grid-template-columns:1fr}.node{padding:10px 8px}.node small{font-size:9px}.actions .button{flex:1 1 auto}.footer-bottom{line-height:1.6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:black}header,footer,.hero,.case-visual{background:white;color:black}.hero h1 span,.hero p.intro,.eyebrow,.signal-row small,.signal-row b,.signal .micro,.visual-caption,.case-visual .micro,.node small,footer p,footer .kicker{color:#222}.signal,.diagram,.node{background:white;color:black}.signal{display:none}.hero .wrap,.case{display:block}.hero{padding:20px 0}.section{padding:24px 0}.case{break-inside:avoid}.actions,nav,.skip{display:none}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="meta">
-      <span>Blane Maher</span>
-      <span class="accent"><span class="pulse"></span>Available</span>
-    </header>
-
-    <main>
-      <h1 class="name">Blane<br />Maher<span class="dot">.</span></h1>
-      <p class="bio">
-        Director of Enterprise Systems. Building <em>practical automations</em>
-        across ERP, logistics, and hardware. Based in Iowa.
-      </p>
-    </main>
-
-    <section class="stack" aria-label="Sections">
-      <a class="stack-item stack-link" href="https://www.linkedin.com/in/blanemaher" target="_blank" rel="noopener noreferrer">
-        <div class="stack-label">01 — Network</div>
-        <div class="stack-row">
-          <span class="stack-title">LinkedIn</span>
-          <span class="stack-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-
-      <div class="stack-item">
-        <div class="stack-label">02 — Education</div>
-        <div class="stack-edu">
-          <div class="edu-row">
-            <div class="edu-school">University of Pennsylvania</div>
-            <div class="edu-degree-text">Master of Applied Science in Computer Science <span class="date">· Aug. 2026</span></div>
-          </div>
-          <div class="edu-row">
-            <div class="edu-school">Embry-Riddle Aeronautical University</div>
-            <div class="edu-degree-text">B.S. Unmanned Systems Applications</div>
-          </div>
-          <div class="edu-row">
-            <div class="edu-school">Luther College</div>
-            <div class="edu-degree-text">B.A. Business Administration</div>
-          </div>
-        </div>
-      </div>
-
-      <a class="stack-item stack-link" href="https://github.com/Theblane" target="_blank" rel="noopener noreferrer">
-        <div class="stack-label">03 — Code</div>
-        <div class="stack-row">
-          <span class="stack-title">GitHub</span>
-          <span class="stack-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </section>
-
-    <footer class="footer">
-      <span>Created using Claude</span>
-      <span>© 2026</span>
-    </footer>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="#main"><span class="mark" aria-hidden="true">BM</span>Blane Maher</a><nav aria-label="Main navigation"><a href="#work">Selected work</a><a href="#focus">Focus areas</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div><p class="eyebrow">Applied AI / Security technology / Technical leadership</p><h1>Intelligent systems.<br><span>Real-world impact.</span></h1><p class="intro">I’m Blane Maher, a technical leader and hands-on builder working across AI applications, developer infrastructure and enterprise systems. I turn complex workflows into useful software, with an emphasis on reliability, privacy and human control.</p><div class="actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/Theblane">GitHub <span aria-hidden="true">↗</span></a></div></div>
+<aside class="signal" aria-label="Engineering focus"><div class="micro"><span>Engineering profile</span><span>01 / 03</span></div><h2>From architecture to implementation.</h2><div class="signal-row"><b>01</b><div><strong>Applied intelligence</strong><small>LLM integration, on-device speech, contextual learning</small></div></div><div class="signal-row"><b>02</b><div><strong>Trust &amp; control</strong><small>Bounded tool access, privacy-aware workflows, investigative analytics</small></div></div><div class="signal-row"><b>03</b><div><strong>Systems at scale</strong><small>Enterprise architecture, integrations, delivery leadership</small></div></div></aside>
+</div></div>
+<div class="proof"><div class="wrap"><div class="proof-item"><strong>MAS-CS</strong><span>University of Pennsylvania, 2026</span></div><div class="proof-item"><strong>30+ tools</strong><span>TactaSuite v1.8.0 manifest</span></div><div class="proof-item"><strong>Android + cloud</strong><span>Doug application and automated build pipeline</span></div></div></div>
+<section class="section wrap" id="work"><div class="section-head"><div><p class="kicker">01 / Project portfolio</p><h2>Selected engineering work</h2></div><p>Three projects spanning applied AI, secure tool integration and investigative data visualization. Each separates implemented work from the limits of verification.</p></div>
+<article class="case"><div class="case-visual"><div class="micro">01 / Applied AI systems</div><div class="diagram" aria-label="Conceptual Doug architecture"><div class="node">Android experience <small>UI + character</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">Conversation &amp; learning <small>LLM context</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">On-device speech <small>Audio + animation</small></div></div><p class="visual-caption">Conceptual architecture · not a product screenshot</p></div>
+<div class="case-content"><div class="case-top"><span class="case-type">Personal AI project</span><span class="state">Implemented / ongoing</span></div><h3>Doug</h3><p class="lead">A conversational educational companion that combines a mobile character, generative AI and interactive learning.</p><dl><div><dt>Problem</dt><dd>Make AI interaction accessible and engaging while retaining adult oversight, useful learning context and responsive character behavior.</dd></div><div><dt>Engineering</dt><dd>Native Android with embedded character rendering, cloud-backed conversation, local neural speech and audio-driven mouth animation. Learning activities and adaptive hints are integrated into the application experience.</dd></div><div><dt>Trust &amp; verification</dt><dd>Parent-managed content and memory controls, automated application and backend checks, and an Android build pipeline. A successful APK workflow is documented; physical-device performance and live learning effectiveness are separate validation tasks.</dd></div></dl><ul class="tags" aria-label="Doug technologies"><li>Android</li><li>Godot</li><li>LLM integration</li><li>Neural speech</li><li>CI/CD</li></ul><p class="note">Private project. High-level summary only; source code, personal records and deployment details are not published here.</p></div></article>
+<article class="case"><div class="case-visual tacta"><div class="micro">02 / AI tooling &amp; access controls</div><div class="diagram" aria-label="Conceptual TactaSuite bridge architecture"><div class="node">Desktop MCP client <small>Opt-in</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">Local companion <small>Paired session</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">Browser extension <small>Account targeting</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">NetSuite <small>Existing role</small></div></div><p class="visual-caption">Conceptual architecture · read-only beta bridge</p></div>
+<div class="case-content"><div class="case-top"><span class="case-type">Open-source developer tooling</span><span class="state">v1.8.0 / MIT</span></div><h3>TactaSuite NS Toolkit</h3><p class="lead">A unified browser extension for NetSuite administrators and developers, including an optional bridge for AI-assisted queries.</p><dl><div><dt>Problem</dt><dd>Reduce the friction of inspecting records, scripts, transactions and saved searches without losing visibility into the target environment.</dd></div><div><dt>Engineering</dt><dd>Manifest V3 extension with 30+ tools, including field inspection, script exploration, SuiteQL, transaction visualization and environment badges. A local MCP companion connects a desktop AI client to the authorized browser session.</dd></div><div><dt>Trust &amp; verification</dt><dd>The bridge is beta, disabled by default and read-only; it uses explicit pairing and existing NetSuite role permissions. Version 1.8.0 adds account targeting and associated test coverage to reduce accidental cross-environment queries. An AI client may independently send returned data to its model provider.</dd></div></dl><ul class="tags" aria-label="TactaSuite technologies"><li>JavaScript</li><li>Chrome MV3</li><li>MCP</li><li>Node.js</li><li>SuiteQL</li><li>Playwright</li></ul><a class="source" href="https://github.com/Theblane/NetSuite-Chrome-Extension--TactaSuite-NS-Toolkit-">Source repository ↗</a><a class="source" href="https://github.com/Theblane/NetSuite-Chrome-Extension--TactaSuite-NS-Toolkit-/commit/36e9a85fd703f610abb9e3782c69ffe08cd9b4d2">v1.8.0 changes ↗</a><a class="source" href="https://github.com/Theblane/NetSuite-Chrome-Extension--TactaSuite-NS-Toolkit-/blob/main/PRIVACY.md">Privacy policy ↗</a></div></article>
+<article class="case"><div class="case-visual geo"><div class="micro">03 / Investigative analytics</div><div class="diagram" aria-label="Conceptual geospatial analytics flow"><div class="node">County boundaries <small>GeoJSON</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">Aggregated indicators <small>API data</small></div><div class="node-arrow" aria-hidden="true">↓</div><div class="node">Interactive map <small>Human review</small></div></div><p class="visual-caption">Conceptual data flow · indicators are not proof of misconduct</p></div>
+<div class="case-content"><div class="case-top"><span class="case-type">Penn academic group project</span><span class="state">Public source</span></div><h3>Ghost Farm Detector</h3><p class="lead">A geospatial analysis interface for exploring farmland-related indicators across Iowa counties.</p><dl><div><dt>Problem</dt><dd>Make aggregate parcel, acreage and land-value indicators easier to inspect across geographic boundaries.</dd></div><div><dt>My contribution</dt><dd>My public commit adds the React/Leaflet county map, joins GeoJSON boundaries to API statistics, applies a value-based color scale and provides interactive tooltips and county-level filtering callbacks.</dd></div><div><dt>Verification &amp; limits</dt><dd>The contribution is traceable to a public commit. The interface supports exploratory analysis; it does not establish fraud, detection accuracy or investigative outcomes.</dd></div></dl><ul class="tags" aria-label="Ghost Farm Detector technologies"><li>React</li><li>Leaflet</li><li>GeoJSON</li><li>Data visualization</li></ul><a class="source" href="https://github.com/Theblane/CIS5500_GhostFarmDetector">Group repository ↗</a><a class="source" href="https://github.com/Theblane/CIS5500_GhostFarmDetector/commit/9ec7e665f1918d5fd67fe2ce56914074aca11bb5">My map contribution ↗</a></div></article>
+</section>
+<section class="section focus" id="focus"><div class="wrap"><div class="section-head"><div><p class="kicker">02 / Direction</p><h2>What I want to build next</h2></div><p>My next chapter brings enterprise engineering discipline to AI products and security-focused technology.</p></div><div class="focus-grid"><article class="focus-card"><span class="index">01 / AI</span><h3>Applied AI engineering</h3><p>Agentic workflows, tool orchestration, multimodal interfaces, evaluation and on-device intelligence. Build systems that are useful beyond the demo.</p></article><article class="focus-card"><span class="index">02 / Security</span><h3>Defensive &amp; investigative technology</h3><p>Open-source intelligence, anomaly detection, privacy-preserving sensor systems and AI security. I’m especially interested in authorized, evidence-driven tools that help analysts make better decisions.</p></article><article class="focus-card"><span class="index">03 / Leadership</span><h3>Technical direction</h3><p>Architecture, engineering strategy, cross-functional delivery and building teams that balance rapid iteration with operational reliability.</p></article></div></div></section>
+<section class="section wrap" id="experience"><div class="section-head"><div><p class="kicker">03 / Background</p><h2>Engineering depth. Leadership experience.</h2></div></div><div class="credentials"><div><h3>Enterprise systems &amp; ERP leadership</h3><p>My professional background spans enterprise systems, ERP, integrations, logistics and automation. I lead technical delivery while staying close to architecture and implementation.</p><ul class="scope"><li><strong>Architecture &amp; integration</strong>API-driven enterprise workflows, cloud integration patterns and data reliability.</li><li><strong>Engineering delivery</strong>Technical roadmaps, prioritization, cross-functional coordination and release governance.</li><li><strong>Operational systems</strong>ERP and logistics workflows, automation, monitoring and continuous improvement.</li></ul></div><div><h3>Education</h3><ul class="education"><li><strong>University of Pennsylvania</strong><span>Master of Applied Science in Computer Science</span><time datetime="2026-08">August 2026</time></li><li><strong>Embry-Riddle Aeronautical University</strong><span>B.S. Unmanned Systems Applications</span></li><li><strong>Luther College</strong><span>B.A. Business Administration</span></li></ul></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="contact"><div><p class="kicker">04 / Connect</p><h2>Let’s build something useful.</h2><p>Open to conversations about AI engineering, security technology and technical leadership opportunities.</p></div><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/blanemaher">LinkedIn ↗</a><a class="button secondary" href="https://github.com/Theblane">GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 Blane Maher</span><span>Based in Iowa · Built for the open web</span></div></div></footer>
 </body>
 </html>
