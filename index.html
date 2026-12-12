@@ -38,7 +38,7 @@
 <h2 class="report-heading">Browser</h2><dl class="data" id="local-data" aria-label="Browser information"></dl>
 <h2 class="report-heading">Privacy</h2><dl class="data" id="privacy-data" aria-label="Browser privacy signals"></dl>
 <p class="report-links"><a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Google ad profile ↗</a><a href="https://accountscenter.facebook.com/ads/" target="_blank" rel="noopener noreferrer">Meta ad preferences ↗</a><a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer">Privacy test ↗</a></p>
-<p class="note">Ad IDs and browsing history are not exposed to this site.</p>
+<h2 class="report-heading">Ad attribution</h2><dl class="data" id="ad-data" aria-label="Advertising attribution"></dl><p class="note">Arrival-link indicators only. No universal ad ID or browsing history. Checked locally, never sent by this application.</p>
 <noscript>JavaScript is required to inspect your connection.</noscript>
 </div>
 </details>
@@ -114,6 +114,15 @@
     row(local,'Language',navigator.language);
     row(local,'Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone);
     row(local,'Referrer',referrer());
+    const ads=document.getElementById('ad-data');
+    const params=new URLSearchParams(location.search);
+    const indicators=[['Google Ads',['gclid','gbraid','wbraid']],['Meta',['fbclid']],['Microsoft Ads',['msclkid']],['TikTok',['ttclid']]];
+    let found=false;
+    for(const [label,keys] of indicators){
+      const present=keys.filter(key=>params.has(key)&&params.get(key)!=='');
+      if(present.length){row(ads,label,'Arrival tag present ('+present.join(', ')+')');found=true;}
+    }
+    if(!found)row(ads,'Click IDs','None in arrival URL');
     row(privacy,'Privacy control',navigator.globalPrivacyControl===true?'Opt-out signal active':navigator.globalPrivacyControl===false?'No opt-out signal':'Not exposed');
     row(privacy,'Do Not Track',navigator.doNotTrack==='1'?'Requested (legacy signal)':navigator.doNotTrack==='0'?'Not requested (legacy signal)':'Not provided');
     row(privacy,'Cookies',typeof navigator.cookieEnabled==='boolean'?(navigator.cookieEnabled?'Reported enabled':'Reported disabled'):'Unavailable');
@@ -138,18 +147,19 @@
       row(dl,'ASN',typeof data.asn==='string'?data.asn:data.asn?[data.asn.asn?'AS'+data.asn.asn:'',data.asn.org].filter(Boolean).join(' '):'');
       row(dl,'IP time zone',data.timezone??data.location?.timezone);
       const classification=v=>v===true?'Detected':v===false?'Not detected':'Unavailable';
-      if(data.classification_status==='complete'||typeof data.is_vpn==='boolean'){
+      if(data.classification_status==='complete'||data.classification_status==='provider_partial'||typeof data.is_vpn==='boolean'){
         row(dl,'VPN',classification(data.is_vpn));
         row(dl,'Proxy',classification(data.is_proxy));
         row(dl,'Tor',classification(data.is_tor));
-        row(dl,'Network type',data.is_datacenter===true?'Datacenter':data.is_mobile===true?'Mobile':data.is_satellite===true?'Satellite':'Not classified as hosting, mobile or satellite');
+        row(dl,'Network type',data.is_datacenter===true?'Datacenter':data.is_mobile===true?'Mobile':data.is_satellite===true?'Satellite':[data.is_datacenter,data.is_mobile,data.is_satellite].every(v=>v===false)?'No hosting, mobile or satellite flag':'Unavailable');
         row(dl,'IP reputation',data.is_abuser===true?'Address flagged by provider':data.is_abuser===false?'No provider flag':'Unavailable');
       }
       result.append(dl);
-      const reasons={provider_auth:'Provider authentication rejected',provider_quota:'Provider quota reached',provider_http:'Provider service error',provider_response:'Invalid provider response',provider_or_binding_error:'Provider or rate-limit service error',provider_partial:'Provider returned basic data only'};
+      const reasons={provider_auth:'Provider authentication rejected',provider_quota:'Provider quota reached',provider_http:'Provider service error',provider_response:'Invalid provider response',provider_or_binding_error:'Provider or rate-limit service error',limiter_error:'Rate-limit binding failed',provider_connection:'Provider connection failed',provider_timeout:'Provider request timed out',provider_redirect:'Unexpected provider redirect',provider_partial:'Provider returned incomplete classification'};
       status.textContent=reasons[data.classification_status]?reasons[data.classification_status]+'. Basic network data shown.':'';
       const note=document.createElement('p');note.className='note';note.textContent='IP location is approximate; reputation describes an address, not a person.';result.append(note);
-      lookup.textContent='Connection inspected';
+      lookup.textContent=data.classification_status==='complete'?'Connection inspected':'Retry classification';
+      if(data.classification_status!=='complete')lookup.disabled=false;
     }catch(error){
       status.textContent=error.name==='AbortError'?'Request timed out.':error instanceof TypeError?'Could not reach the Worker (network or browser policy).':error.message;
       lookup.textContent='Inspect my connection';
