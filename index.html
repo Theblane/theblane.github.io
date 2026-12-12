@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Blane Maher. Delivery Manager, ERP at Tactacam.">
 <meta name="theme-color" content="#111212">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.ipapi.is; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://blane-exposure.maher-blane.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Blane Maher</title>
 <style>
 :root{color-scheme:dark;--bg:#111212;--fg:#efefeb;--muted:#a4aaa7;--accent:#b9d8c6;--line:#303433;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -34,11 +34,11 @@
 <h2 class="report-heading">Browser disclosure</h2><dl class="data" id="local-data" aria-label="Browser information"></dl><h2 class="report-heading">Privacy signals</h2><dl class="data" id="privacy-data" aria-label="Browser privacy signals"></dl><p class="note">These are browser-reported settings, not proof that tracking is prevented. Cookie availability does not establish whether third-party cookies are allowed.</p>
 <p class="note">Browser details stay on this page. No visitor profile, tracking cookie or analytics script is created.</p>
 <div class="network"><h2 class="report-heading">Network exposure</h2>
-<p class="note">Optional network lookup: sends a request from your browser to ipapi.is, which receives your public IP and normal HTTP request metadata. Results are displayed here, not saved by this site. <a href="https://ipapi.is/privacy.html">Provider privacy policy</a>.</p>
+<p class="note">Optional lookup: Cloudflare processes your request and sends your public IP to ipapi.is. Results are shown to you, not stored by this application. Provider and hosting privacy policies apply. <a href="https://ipapi.is/privacy.html">Provider privacy policy</a>.</p>
 <button type="button" id="lookup">Reveal my network</button>
 <div id="network-result"></div>
 <p role="status" id="status"></p>
-<p class="hint">IP location is approximate and may reflect a VPN or carrier gateway, not your actual location. This free lookup does not assess VPN, proxy, Tor or abuse status.</p><p class="report-links"><a href="https://check.torproject.org/" target="_blank" rel="noopener noreferrer">Check my Tor connection ↗</a> <a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">Network registry search ↗</a></p>
+<p class="hint">IP location is approximate and may reflect a VPN or carrier gateway, not your actual location. Network classifications are estimates about the IP address, not the person using it. Shared addresses and false positives are possible.</p><p class="report-links"><a href="https://check.torproject.org/" target="_blank" rel="noopener noreferrer">Check my Tor connection ↗</a> <a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">Network registry search ↗</a></p>
 </div>
 <div class="network"><h2 class="report-heading">Advertising exposure</h2><dl class="data"><dt>Advertising ID</dt><dd>Not exposed to this website</dd><dt>Ad profile</dt><dd>Requires your own signed-in account</dd><dt>Browsing history</dt><dd>Not accessible</dd></dl><p class="note">Review the advertising interests and activity associated with your own accounts. These external tools open only when you choose them; this site does not receive their results.</p><p class="report-links"><a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center ↗</a> <a href="https://accountscenter.facebook.com/ads/" target="_blank" rel="noopener noreferrer">Meta ad preferences ↗</a></p><p class="note">For a separate, more detailed privacy test, you can choose to visit EFF’s <a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer">Cover Your Tracks</a>. Its tests are run by EFF, not by this site.</p></div>
 <noscript><p>JavaScript is required to display browser details.</p></noscript>
@@ -129,8 +129,8 @@
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),8000);
     try{
-      const response=await fetch('https://api.ipapi.is/',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-      if(response.status===429)throw new Error('Lookup limit reached. Try another day.');
+      const response=await fetch('https://blane-exposure.maher-blane.workers.dev/exposure',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(response.status===429)throw new Error('Lookup limit reached. Try again later.');
       if(!response.ok)throw new Error('Network lookup unavailable.');
       const data=await response.json();
       if(typeof data.ip!=='string'||!data.ip.trim())throw new Error('Network lookup unavailable.');
@@ -140,14 +140,22 @@
       row(dl,'IP owner',typeof data.company==='string'?data.company:data.company?.name);
       row(dl,'ASN',typeof data.asn==='string'?data.asn:data.asn?[data.asn.asn?'AS'+data.asn.asn:'',data.asn.org].filter(Boolean).join(' '):'');
       row(dl,'IP time zone',data.timezone??data.location?.timezone);
-      row(dl,'VPN / proxy','Not assessed by free lookup');
+      const classification=v=>v===true?'Detected':v===false?'Not detected':'Unavailable';
+      row(dl,'VPN',classification(data.is_vpn));
+      row(dl,'Proxy',classification(data.is_proxy));
+      row(dl,'Tor',classification(data.is_tor));
+      row(dl,'Datacenter',classification(data.is_datacenter));
+      row(dl,'Mobile network',classification(data.is_mobile));
+      row(dl,'Satellite',classification(data.is_satellite));
+      row(dl,'IP abuse flag',data.is_abuser===true?'Address flagged by provider':data.is_abuser===false?'Not flagged by provider':'Unavailable');
       result.append(dl);status.textContent='';lookup.textContent='Network revealed';
     }catch(error){
-      status.textContent=error.name==='AbortError'?'Lookup timed out. No results displayed.':error.message==='Lookup limit reached. Try another day.'?error.message:'Lookup unavailable. No results displayed.';
+      status.textContent=error.name==='AbortError'?'Lookup timed out. No results displayed.':error.message==='Lookup limit reached. Try again later.'?error.message:'Lookup unavailable. No results displayed.';
       lookup.textContent='Reveal my network';
+      lookup.disabled=false;
     }finally{
       clearTimeout(timer);
-      // One request per page load; no automatic retries or repeated lookups.
+      // No automatic retries. Successful lookups remain disabled for this page load.
     }
   });
 })();
