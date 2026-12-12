@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blane Maher</title>
-<meta name="description" content="Blane Maher. Senior Engineer at Tactacam. Computer science, AI and security technology.">
+<meta name="description" content="Blane Maher. Delivery Manager, ERP at Tactacam. Computer science, AI and security technology.">
 <meta name="theme-color" content="#111212">
 <style>
 :root{color-scheme:dark;--bg:#111212;--fg:#efefeb;--muted:#a4aaa7;--accent:#b9d8c6;--line:#303433;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -16,7 +16,7 @@
 <h1>Blane Maher<span>.</span></h1>
 <p class="title">Engineer / Technical Leader</p>
 <dl class="credentials">
-<dt>Current</dt><dd>Senior Engineer, ERP Delivery<br>Tactacam</dd>
+<dt>Current</dt><dd>Delivery Manager, ERP<br>Tactacam</dd>
 <dt>Education</dt><dd class="education"><span>University of Pennsylvania · MAS-CS</span><span>Embry-Riddle · BS, Unmanned Systems Applications</span><span>Luther College · BA, Business Administration</span></dd>
 </dl>
 <section class="terminal" aria-label="Portfolio terminal">
@@ -48,7 +48,7 @@ const showSignal=()=>{phase=Math.max(phase,1);write('Signal detected. Decode the
 const dossier=()=>{if(phase<3){write('Access denied.');return;}write('Find the signal. Build what matters.');const r=document.createElement('div');r.className='record';r.textContent='OPERATION SIGNAL / COMPLETE\nDiscovery · Decoding · Verification\nFictional portfolio challenge.';append(r);const b=document.createElement('button');b.textContent='Save record';b.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([r.textContent],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='operation-signal.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});append(b);};
 const handlers=new Map([
 ['help',()=>write('whoami    profile\nprojects  projects\nskills    technologies\neducation degrees\ncontact   links\nscan      hidden signal\nstatus    challenge progress\nhint      clue\nclear     clear screen')],
-['whoami',()=>write('Blane Maher\nSenior Engineer, ERP Delivery · Tactacam')],
+['whoami',()=>write('Blane Maher\nDelivery Manager, ERP · Tactacam')],
 ['projects',()=>projects.forEach(showProject)],
 ['skills',()=>write('AI · MCP · Android · Godot · JavaScript · SuiteQL · AWS · ERP')],
 ['education',()=>write('University of Pennsylvania · MAS-CS\nEmbry-Riddle · BS, Unmanned Systems Applications\nLuther College · BA, Business Administration')],
