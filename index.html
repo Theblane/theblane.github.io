@@ -13,7 +13,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 var(--mono)}main{width:min(640px,calc(100% - 48px));margin:0 auto;padding:clamp(56px,14vh,150px) 0 40px}h1{font:550 clamp(2.8rem,8vw,5rem)/1.05 system-ui,sans-serif;letter-spacing:-.065em;margin:0 0 12px}h1 span{color:var(--accent)}.title{font-size:14px;color:var(--accent);margin:0 0 32px}.credentials{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px 16px;margin:0 0 35px;font-size:13px}.credentials dt{color:var(--muted)}.credentials dd{margin:0}.education span{display:block}.education span+span{margin-top:6px}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;border-top:1px solid var(--line);padding-top:15px;font-size:12px}a,button,summary{color:var(--accent);text-underline-offset:4px}a:hover,button:hover,summary:hover{color:var(--fg)}.links a{display:inline-block;padding:8px 0;text-decoration:none}.links a:hover{text-decoration:underline}.links a:not(.inspect){color:var(--muted)}.inspect{font-weight:600}.footprint{margin-top:12px}.footprint>summary{cursor:pointer;font-size:12px;padding:10px 0;color:var(--muted);list-style:none;display:inline-block}.footprint>summary::-webkit-details-marker{display:none}.footprint>summary::after{content:" +"}.footprint[open]>summary::after{content:" −"}.footprint-content{padding:12px 0 5px;font-size:12px}.data{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px 14px;margin:0 0 18px;overflow-wrap:anywhere}.data dt{color:var(--muted)}.data dd{margin:0}.network{border-top:1px solid var(--line);padding-top:14px}.note{font-size:11px;color:var(--muted);margin:0 0 11px;max-width:550px}button{font:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 12px;min-height:40px;cursor:pointer}button:disabled{opacity:.65;cursor:default}#network-result{margin-top:16px}#network-result:empty{display:none}#status{font-size:11px;color:var(--muted);margin:8px 0 0}#status:empty{display:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.hint{margin:12px 0 0;color:var(--muted);font-size:11px}
 @media(max-width:480px){main{width:calc(100% - 40px);padding-top:55px}.credentials{grid-template-columns:68px minmax(0,1fr);gap:10px;font-size:12px;margin-bottom:28px}.title{font-size:13px;margin-bottom:26px}.data{grid-template-columns:95px minmax(0,1fr);gap:8px 10px}.links{gap:18px}}
-</style>
+.report-heading{font:600 12px/1.5 var(--mono);color:var(--accent);margin:0 0 12px}.report-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 18px}.report-links a{font-size:11px}.network+.network{margin-top:20px}#privacy-data{margin-bottom:10px}</style>
 </head>
 <body>
 <main>
@@ -29,17 +29,18 @@
 <a href="https://www.linkedin.com/in/blanemaher">LinkedIn</a>
 </nav>
 <details class="footprint" id="footprint">
-<summary>your digital footprint</summary>
+<summary>your digital exposure</summary>
 <div class="footprint-content">
-<dl class="data" id="local-data" aria-label="Browser information"></dl>
+<h2 class="report-heading">Browser disclosure</h2><dl class="data" id="local-data" aria-label="Browser information"></dl><h2 class="report-heading">Privacy signals</h2><dl class="data" id="privacy-data" aria-label="Browser privacy signals"></dl><p class="note">These are browser-reported settings, not proof that tracking is prevented. Cookie availability does not establish whether third-party cookies are allowed.</p>
 <p class="note">Browser details stay on this page. No visitor profile, tracking cookie or analytics script is created.</p>
-<div class="network">
+<div class="network"><h2 class="report-heading">Network exposure</h2>
 <p class="note">Optional network lookup: sends a request from your browser to ipapi.is, which receives your public IP and normal HTTP request metadata. Results are displayed here, not saved by this site. <a href="https://ipapi.is/privacy.html">Provider privacy policy</a>.</p>
 <button type="button" id="lookup">Reveal my network</button>
 <div id="network-result"></div>
 <p role="status" id="status"></p>
-<p class="hint">IP location is approximate and may reflect a VPN or carrier gateway, not your actual location.</p>
+<p class="hint">IP location is approximate and may reflect a VPN or carrier gateway, not your actual location. This free lookup does not assess VPN, proxy, Tor or abuse status.</p><p class="report-links"><a href="https://check.torproject.org/" target="_blank" rel="noopener noreferrer">Check my Tor connection ↗</a> <a href="https://search.arin.net/rdap/" target="_blank" rel="noopener noreferrer">Network registry search ↗</a></p>
 </div>
+<div class="network"><h2 class="report-heading">Advertising exposure</h2><dl class="data"><dt>Advertising ID</dt><dd>Not exposed to this website</dd><dt>Ad profile</dt><dd>Requires your own signed-in account</dd><dt>Browsing history</dt><dd>Not accessible</dd></dl><p class="note">Review the advertising interests and activity associated with your own accounts. These external tools open only when you choose them; this site does not receive their results.</p><p class="report-links"><a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center ↗</a> <a href="https://accountscenter.facebook.com/ads/" target="_blank" rel="noopener noreferrer">Meta ad preferences ↗</a></p><p class="note">For a separate, more detailed privacy test, you can choose to visit EFF’s <a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer">Cover Your Tracks</a>. Its tests are run by EFF, not by this site.</p></div>
 <noscript><p>JavaScript is required to display browser details.</p></noscript>
 </div>
 </details>
@@ -73,6 +74,7 @@
   const footprint=document.getElementById('footprint');
   const local=document.getElementById('local-data');
   const lookup=document.getElementById('lookup');
+  const privacy=document.getElementById('privacy-data');
   const result=document.getElementById('network-result');
   const status=document.getElementById('status');
   const value=x=>typeof x==='string'&&x.trim()?x.trim().slice(0,250):'Unavailable';
@@ -114,8 +116,12 @@
     row(local,'Language',navigator.language);
     row(local,'Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone);
     row(local,'Referrer',referrer());
-    row(local,'Ad ID','Not exposed to websites');
-    row(local,'History','Not accessible');
+    row(privacy,'Privacy control',navigator.globalPrivacyControl===true?'Opt-out signal active':navigator.globalPrivacyControl===false?'No opt-out signal':'Not exposed');
+    row(privacy,'Do Not Track',navigator.doNotTrack==='1'?'Requested (legacy signal)':navigator.doNotTrack==='0'?'Not requested (legacy signal)':'Not provided');
+    row(privacy,'Cookies',typeof navigator.cookieEnabled==='boolean'?(navigator.cookieEnabled?'Reported enabled':'Reported disabled'):'Unavailable');
+    row(privacy,'Secure context',window.isSecureContext?'Yes':'No');
+    row(privacy,'Ad filtering','Not tested on this site');
+    row(privacy,'Third-party cookies','Not tested on this site');
   });
   lookup.addEventListener('click',async()=>{
     lookup.disabled=true;status.textContent='Looking up your connection…';
@@ -130,9 +136,11 @@
       if(typeof data.ip!=='string'||!data.ip.trim())throw new Error('Network lookup unavailable.');
       const dl=document.createElement('dl');dl.className='data';
       row(dl,'Public IP',data.ip);
-      row(dl,'IP location',[data.city,data.region,data.country].filter(x=>typeof x==='string'&&x.trim()).join(', '));
-      row(dl,'Network',data.company);
-      row(dl,'ASN',data.asn);
+      row(dl,'IP location',[data.city??data.location?.city,data.region??data.location?.state,data.country??data.location?.country].filter(x=>typeof x==='string'&&x.trim()).join(', '));
+      row(dl,'IP owner',typeof data.company==='string'?data.company:data.company?.name);
+      row(dl,'ASN',typeof data.asn==='string'?data.asn:data.asn?[data.asn.asn?'AS'+data.asn.asn:'',data.asn.org].filter(Boolean).join(' '):'');
+      row(dl,'IP time zone',data.timezone??data.location?.timezone);
+      row(dl,'VPN / proxy','Not assessed by free lookup');
       result.append(dl);status.textContent='';lookup.textContent='Network revealed';
     }catch(error){
       status.textContent=error.name==='AbortError'?'Lookup timed out. No results displayed.':error.message==='Lookup limit reached. Try another day.'?error.message:'Lookup unavailable. No results displayed.';
