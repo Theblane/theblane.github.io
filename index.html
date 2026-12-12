@@ -18,6 +18,31 @@ section{scroll-margin-top:24px}.section{padding:74px 0}.section-head{display:fle
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:35px}.signal{max-width:600px}.case{grid-template-columns:1fr}.case-visual{min-height:0;gap:18px}.diagram{max-width:550px}.section-head{align-items:start;flex-direction:column;gap:12px}.focus-grid{grid-template-columns:1fr}.focus-card{padding:22px}.credentials{gap:30px}footer .contact{align-items:start;flex-direction:column}}
 @media(max-width:600px){.wrap{width:calc(100% - 36px)}header .wrap{align-items:start;flex-direction:column;gap:12px;padding:15px 0}nav{gap:15px}nav a{font-size:12px}.hero{padding:54px 0 44px}.hero h1{font-size:clamp(2.65rem,12vw,4rem)}.eyebrow{font-size:10px}.signal{padding:19px}.proof .wrap{grid-template-columns:1fr}.proof-item,.proof-item:first-child{border:0;border-top:1px solid #c3d4cb;padding:13px 0}.proof-item:first-child{border-top:0}.proof-item strong{font-size:1.25rem}.proof-item span{margin-top:3px}.section{padding:49px 0}.case-content{padding:24px 20px}.case-visual{padding:21px 20px}.credentials{grid-template-columns:1fr}.node{padding:10px 8px}.node small{font-size:9px}.actions .button{flex:1 1 auto}.footer-bottom{line-height:1.6}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:black}header,footer,.hero,.case-visual{background:white;color:black}.hero h1 span,.hero p.intro,.eyebrow,.signal-row small,.signal-row b,.signal .micro,.visual-caption,.case-visual .micro,.node small,footer p,footer .kicker{color:#222}.signal,.diagram,.node{background:white;color:black}.signal{display:none}.hero .wrap,.case{display:block}.hero{padding:20px 0}.section{padding:24px 0}.case{break-inside:avoid}.actions,nav,.skip{display:none}}
+
+/* Cursor-reveal experiment: decorative only; the portfolio never depends on it. */
+.signal-lab{padding:22px}
+.signal-lab h2{margin:19px 0 14px}
+.scan-field{--scan-x:50%;--scan-y:50%;--scan-radius:0px;position:relative;isolation:isolate;min-height:208px;overflow:hidden;border:1px solid #496967;border-radius:8px;background:#0b171e;cursor:crosshair}
+.scan-field::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8cb4a31a 1px,transparent 1px),linear-gradient(90deg,#8cb4a31a 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.scan-code{position:absolute;inset:14px;display:grid;align-content:space-between;overflow:hidden;font:12px/1.9 var(--mono);letter-spacing:.16em;color:#63877f;opacity:.72;white-space:nowrap;user-select:none;pointer-events:none}
+.scan-cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;pointer-events:none}
+.scan-cover span{display:block;color:#a2bdb5;font:600 10px/1.6 var(--mono);letter-spacing:.18em;text-transform:uppercase;background:#0b171e;padding:5px 9px;border:1px solid #496967;border-radius:3px}
+.scan-reveal{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:18px;background:radial-gradient(circle at var(--scan-x) var(--scan-y),#254c42 0%,#122d2a 64%,#0b171e 100%);clip-path:circle(var(--scan-radius) at var(--scan-x) var(--scan-y));pointer-events:none}
+.scan-reveal strong{font-size:clamp(1.4rem,3vw,2rem);line-height:1.18;letter-spacing:-.045em;color:#c2ffe5;text-shadow:0 0 22px #a9f1d955}
+.scan-reveal small{font:10px var(--mono);color:#9edcc9;letter-spacing:.16em;margin-top:10px;text-transform:uppercase}
+.scan-crosshair{position:absolute;left:var(--scan-x);top:var(--scan-y);width:190px;height:190px;border:1px solid #b3f8dc80;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.scan-crosshair::before,.scan-crosshair::after{content:"";position:absolute;background:#c2ffe5;left:50%;top:50%;transform:translate(-50%,-50%)}
+.scan-crosshair::before{width:11px;height:1px}.scan-crosshair::after{width:1px;height:11px}
+.scan-field.is-scanning .scan-crosshair{opacity:1}
+.scan-instructions{font:11px/1.6 var(--mono);color:#b9cfca;margin:12px 0 0}
+.scan-details{margin-top:12px;border-top:1px solid #3a5153;padding-top:10px}
+.scan-details summary{cursor:pointer;color:var(--mint);font:600 11px/1.6 var(--mono);letter-spacing:.06em;min-height:36px;padding-block:7px;list-style-position:inside}
+.scan-details summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.scan-details p{font-size:16px;color:#c2ffe5;margin:6px 0 0;font-weight:650}
+.scan-touch{display:none}
+@media(hover:none),(pointer:coarse){.scan-mouse{display:none}.scan-touch{display:inline}.scan-field{cursor:default}}
+@media(max-width:600px){.signal-lab{padding:19px}.scan-field{min-height:180px}}
+@media print{.scan-field,.scan-instructions,.scan-details{display:none}}
 </style>
 </head>
 <body>
@@ -26,7 +51,7 @@ section{scroll-margin-top:24px}.section{padding:74px 0}.section-head{display:fle
 <main id="main">
 <div class="hero"><div class="wrap">
 <div><p class="eyebrow">Applied AI / Security technology / Technical leadership</p><h1>Intelligent systems.<br><span>Real-world impact.</span></h1><p class="intro">I’m Blane Maher, a technical leader and hands-on builder working across AI applications, developer infrastructure and enterprise systems. I turn complex workflows into useful software, with an emphasis on reliability, privacy and human control.</p><div class="actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/Theblane">GitHub <span aria-hidden="true">↗</span></a></div></div>
-<aside class="signal" aria-label="Engineering focus"><div class="micro"><span>Engineering profile</span><span>01 / 03</span></div><h2>From architecture to implementation.</h2><div class="signal-row"><b>01</b><div><strong>Applied intelligence</strong><small>LLM integration, on-device speech, contextual learning</small></div></div><div class="signal-row"><b>02</b><div><strong>Trust &amp; control</strong><small>Bounded tool access, privacy-aware workflows, investigative analytics</small></div></div><div class="signal-row"><b>03</b><div><strong>Systems at scale</strong><small>Enterprise architecture, integrations, delivery leadership</small></div></div></aside>
+<aside class="signal signal-lab" aria-label="Interactive signal discovery experiment"><div class="micro"><span>Signal lab / 01</span><span>Hidden transmission</span></div><h2>Look beyond the obvious.</h2><div class="scan-field" id="signal-field" aria-hidden="true"><div class="scan-code"><span>01 10 11 00 10 01 11 00 01 10</span><span>7F 2A 09 C4 E1 6B 12 8D 03</span><span>10 01 00 11 01 10 00 11 10 01</span><span>9C 04 F2 8B 61 D0 5E 2A 17</span><span>00 11 01 10 01 11 10 00 11 01</span><span>4A B7 0D 3F 61 92 E0 C8 14</span></div><div class="scan-cover"><span>Signal concealed / scan to reveal</span></div><div class="scan-reveal"><strong>Find the signal.<br>Build what matters.</strong><small>Transmission decoded</small></div><div class="scan-crosshair"></div></div><p class="scan-instructions"><span class="scan-mouse">Move your cursor across the field to uncover the message, or use the control below.</span><span class="scan-touch">Tap below to decode the hidden transmission.</span></p><details class="scan-details"><summary>Reveal transmission</summary><p>Find the signal. Build what matters.</p></details></aside>
 </div></div>
 <div class="proof"><div class="wrap"><div class="proof-item"><strong>MAS-CS</strong><span>University of Pennsylvania, 2026</span></div><div class="proof-item"><strong>30+ tools</strong><span>TactaSuite v1.8.0 manifest</span></div><div class="proof-item"><strong>Android + cloud</strong><span>Doug application and automated build pipeline</span></div></div></div>
 <section class="section wrap" id="work"><div class="section-head"><div><p class="kicker">01 / Project portfolio</p><h2>Selected engineering work</h2></div><p>Three projects spanning applied AI, secure tool integration and investigative data visualization. Each separates implemented work from the limits of verification.</p></div>
@@ -41,5 +66,25 @@ section{scroll-margin-top:24px}.section{padding:74px 0}.section-head{display:fle
 <section class="section wrap" id="experience"><div class="section-head"><div><p class="kicker">03 / Background</p><h2>Engineering depth. Leadership experience.</h2></div></div><div class="credentials"><div><h3>Enterprise systems &amp; ERP leadership</h3><p>My professional background spans enterprise systems, ERP, integrations, logistics and automation. I lead technical delivery while staying close to architecture and implementation.</p><ul class="scope"><li><strong>Architecture &amp; integration</strong>API-driven enterprise workflows, cloud integration patterns and data reliability.</li><li><strong>Engineering delivery</strong>Technical roadmaps, prioritization, cross-functional coordination and release governance.</li><li><strong>Operational systems</strong>ERP and logistics workflows, automation, monitoring and continuous improvement.</li></ul></div><div><h3>Education</h3><ul class="education"><li><strong>University of Pennsylvania</strong><span>Master of Applied Science in Computer Science</span><time datetime="2026-08">August 2026</time></li><li><strong>Embry-Riddle Aeronautical University</strong><span>B.S. Unmanned Systems Applications</span></li><li><strong>Luther College</strong><span>B.A. Business Administration</span></li></ul></div></div></section>
 </main>
 <footer id="contact"><div class="wrap"><div class="contact"><div><p class="kicker">04 / Connect</p><h2>Let’s build something useful.</h2><p>Open to conversations about AI engineering, security technology and technical leadership opportunities.</p></div><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/blanemaher">LinkedIn ↗</a><a class="button secondary" href="https://github.com/Theblane">GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 Blane Maher</span><span>Based in Iowa · Built for the open web</span></div></div></footer>
+<script>
+(() => {
+  const field = document.getElementById('signal-field');
+  if (!field) return;
+  const reset = () => {
+    field.style.setProperty('--scan-radius', '0px');
+    field.classList.remove('is-scanning');
+  };
+  field.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const bounds = field.getBoundingClientRect();
+    field.style.setProperty('--scan-x', (event.clientX - bounds.left) + 'px');
+    field.style.setProperty('--scan-y', (event.clientY - bounds.top) + 'px');
+    field.style.setProperty('--scan-radius', '95px');
+    field.classList.add('is-scanning');
+  });
+  field.addEventListener('pointerleave', reset);
+  field.addEventListener('pointercancel', reset);
+})();
+</script>
 </body>
 </html>
