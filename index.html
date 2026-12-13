@@ -26,6 +26,16 @@ a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:ho
 .security-demo .footprint>summary{color:var(--accent);font-size:12px}
 @media(max-width:560px){.compact-education li{font-size:13px;grid-template-columns:60px minmax(0,1fr)}.security-demo{margin-top:20px;padding-top:18px}}
 @media print{.security-demo{display:none}}
+
+.section-heading,.security-demo>.section-heading{font-size:21px;line-height:1.4;letter-spacing:-.035em;font-weight:600;margin:0 0 14px;color:var(--fg)}
+.about-me>.section-heading{margin-bottom:10px}
+.about-you{margin-top:34px;padding-top:24px}
+.about-you .footprint{margin-top:0}
+.about-you .footprint>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:13px;color:var(--fg)}
+.about-you .footprint>summary::after{content:"+";color:var(--accent);font-size:16px;font-weight:500}
+.about-you .footprint[open]>summary::after{content:"−"}
+.about-you .footprint-content{padding:16px 0 4px}
+@media(max-width:560px){.section-heading,.security-demo>.section-heading{font-size:19px}.about-you{margin-top:24px;padding-top:20px}}
 </style>
 </head>
 <body>
@@ -34,13 +44,15 @@ a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:ho
   <div class="identity">
     <h1>Blane Maher</h1>
     <nav class="social" aria-label="Professional profiles">
-      <a href="https://www.linkedin.com/in/blanemaher">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/Theblane">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/blanemaher" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Theblane" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
     <p class="headline">Technical Leader. Innovator. Connector.</p>
   </div>
   <div class="portrait" role="img" aria-label="Reserved space for headshot"><span aria-hidden="true">BM</span></div>
 </header>
+<section class="about-me" aria-labelledby="about-me-heading">
+<h2 class="section-heading" id="about-me-heading">About me</h2>
 <section class="profile-section" aria-labelledby="current-heading">
   <h2 id="current-heading">Current</h2>
   <div><h3>Delivery Manager, ERP</h3><p class="degree">Tactacam</p></div>
@@ -54,12 +66,13 @@ a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:ho
   </ul>
 </section>
 <section class="bio-clue" aria-labelledby="bio-heading"><h2 id="bio-heading">Bio <span aria-hidden="true">→</span> <span class="clue">Inspect</span></h2></section>
-<section class="security-demo" aria-labelledby="security-heading">
-<h2 id="security-heading">Security in Practice</h2>
+</section>
+<section class="security-demo about-you" aria-labelledby="about-you-heading">
+<h2 class="section-heading" id="about-you-heading">About you</h2>
 <details class="footprint" id="footprint">
-<summary>See what your connection reveals</summary>
+<summary>Your digital exposure</summary>
 <div class="footprint-content">
-<button type="button" id="lookup">Inspect my connection ↗</button>
+<button type="button" id="lookup">Inspect my connection</button>
 <p class="note consent">IP lookup via Cloudflare + ipapi.is; route check via RIPE NCC. <a href="https://ipapi.is/privacy.html">Privacy</a></p>
 <p role="status" id="status"></p><div id="network-result"></div>
 <div class="local-report"><details class="more" id="diagnostics"><summary>Connection diagnostics</summary>
