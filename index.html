@@ -13,7 +13,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 var(--mono)}main{width:min(640px,calc(100% - 48px));margin:0 auto;padding:clamp(56px,14vh,150px) 0 40px}h1{font:550 clamp(2.8rem,8vw,5rem)/1.05 system-ui,sans-serif;letter-spacing:-.065em;margin:0 0 12px}h1 span{color:var(--accent)}.title{font-size:14px;color:var(--accent);margin:0 0 32px}.credentials{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px 16px;margin:0 0 35px;font-size:13px}.credentials dt{color:var(--muted)}.credentials dd{margin:0}.education span{display:block}.education span+span{margin-top:6px}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;border-top:1px solid var(--line);padding-top:15px;font-size:12px}a,button,summary{color:var(--accent);text-underline-offset:4px}a:hover,button:hover,summary:hover{color:var(--fg)}.links a{display:inline-block;padding:8px 0;text-decoration:none}.links a:hover{text-decoration:underline}.links a:not(.inspect){color:var(--muted)}.inspect{font-weight:600}.footprint{margin-top:12px}.footprint>summary{cursor:pointer;font-size:12px;padding:10px 0;color:var(--muted);list-style:none;display:inline-block}.footprint>summary::-webkit-details-marker{display:none}.footprint>summary::after{content:" +"}.footprint[open]>summary::after{content:" −"}.footprint-content{padding:12px 0 5px;font-size:12px}.data{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px 14px;margin:0 0 18px;overflow-wrap:anywhere}.data dt{color:var(--muted)}.data dd{margin:0}.network{border-top:1px solid var(--line);padding-top:14px}.note{font-size:11px;color:var(--muted);margin:0 0 11px;max-width:550px}button{font:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 12px;min-height:40px;cursor:pointer}button:disabled{opacity:.65;cursor:default}#network-result{margin-top:16px}#network-result:empty{display:none}#status{font-size:11px;color:var(--muted);margin:8px 0 0}#status:empty{display:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.hint{margin:12px 0 0;color:var(--muted);font-size:11px}
 @media(max-width:480px){main{width:calc(100% - 40px);padding-top:55px}.credentials{grid-template-columns:68px minmax(0,1fr);gap:10px;font-size:12px;margin-bottom:28px}.title{font-size:13px;margin-bottom:26px}.data{grid-template-columns:95px minmax(0,1fr);gap:8px 10px}.links{gap:18px}}
-.report-heading{font:600 12px/1.5 var(--mono);color:var(--accent);margin:0 0 12px}.report-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 18px}.report-links a{font-size:11px}.network+.network{margin-top:20px}#privacy-data{margin-bottom:10px}.footprint-content{font-size:12px;padding-top:6px}.data{gap:3px 12px;margin:0 0 14px;grid-template-columns:105px minmax(0,1fr);line-height:1.55}.report-heading{margin:16px 0 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.consent{margin:7px 0 12px}.local-report{border-top:1px solid var(--line);margin-top:15px}.more summary{cursor:pointer;color:var(--muted);font-size:11px}.more[open] summary{margin-bottom:10px}.report-links{margin:8px 0}.data dd.good{color:var(--accent)}.data dd.warn{color:#e1b383}.data dd{overflow-wrap:anywhere}#network-result{margin-top:9px}#lookup:disabled{display:none}#status{margin:8px 0}#network-result .note{margin-bottom:12px}@media(max-width:480px){.data{grid-template-columns:91px minmax(0,1fr);gap:4px 10px}}</style>
+.report-heading{font:600 12px/1.5 var(--mono);color:var(--accent);margin:0 0 12px}.report-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 18px}.report-links a{font-size:11px}.network+.network{margin-top:20px}#privacy-data{margin-bottom:10px}.footprint-content{font-size:12px;padding-top:6px}.data{gap:3px 12px;margin:0 0 14px;grid-template-columns:105px minmax(0,1fr);line-height:1.55}.report-heading{margin:16px 0 7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.consent{margin:7px 0 12px}.local-report{border-top:1px solid var(--line);margin-top:15px}.more summary{cursor:pointer;color:var(--muted);font-size:11px}.more[open] summary{margin-bottom:10px}.report-links{margin:8px 0}.data dd.good{color:var(--accent)}.data dd.warn{color:#e1b383}.data dd{overflow-wrap:anywhere}#network-result{margin-top:9px}#lookup:disabled{opacity:.65}#status{margin:8px 0}#network-result .note{margin-bottom:12px}@media(max-width:480px){.data{grid-template-columns:91px minmax(0,1fr);gap:4px 10px}}.diagnostic-actions{margin:8px 0 12px}.more+.report-heading{margin-top:18px}#probe-graph{width:min(100%,300px);height:auto;margin:0 0 10px}#probe-graph[hidden]{display:none}#probe-data:empty{display:none}.more{margin:8px 0}.diagnostic-actions button{font-size:11px}.data dd.good{color:var(--accent)}</style>
 </head>
 <body>
 <main>
@@ -34,7 +34,10 @@
 <button type="button" id="lookup">Inspect my connection ↗</button>
 <p class="note consent">IP lookup via Cloudflare + ipapi.is; route check via RIPE NCC. <a href="https://ipapi.is/privacy.html">Privacy</a></p>
 <p role="status" id="status"></p><div id="network-result"></div>
-<div class="local-report"><h2 class="report-heading">Browser</h2><dl class="data" id="local-data"></dl>
+<div class="local-report"><details class="more" id="diagnostics"><summary>Connection diagnostics</summary>
+<div class="diagnostic-actions"><button type="button" id="probe">Measure edge latency</button></div><dl class="data" id="probe-data" aria-live="polite"></dl>
+<svg id="probe-graph" viewBox="0 0 300 72" role="img" aria-label="HTTP request duration samples" hidden></svg>
+<dl class="data" id="capability-data"></dl></details><h2 class="report-heading">Browser</h2><dl class="data" id="local-data"></dl>
 <details class="more"><summary>Privacy &amp; ad attribution</summary><dl class="data" id="privacy-data"></dl><dl class="data" id="ad-data"></dl><p class="report-links"><a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google ad profile ↗</a><a href="https://accountscenter.facebook.com/ads/" target="_blank" rel="noopener noreferrer">Meta ↗</a></p></details></div>
 <noscript>JavaScript required.</noscript>
 </div>
@@ -124,6 +127,42 @@
     row(privacy,'Secure context',window.isSecureContext?'Yes':'No');
 
   });
+  const diagnostics=document.getElementById('diagnostics');
+  diagnostics.addEventListener('toggle',()=>{
+    const caps=document.getElementById('capability-data');
+    if(!diagnostics.open||caps.childElementCount)return;
+    row(caps,'IP protocol','See network report');
+    row(caps,'Secure context',window.isSecureContext?'Yes':'No');
+    row(caps,'Web Crypto',globalThis.crypto?.subtle?'Available':'Unavailable');
+    row(caps,'WebRTC API',typeof RTCPeerConnection==='function'?'Available (not probed)':'Unavailable');
+    row(caps,'Isolation',window.crossOriginIsolated?'Enabled':'Not enabled');
+    row(caps,'Passkey API',typeof PublicKeyCredential==='function'?'Available':'Unavailable');
+    if(navigator.connection?.effectiveType)row(caps,'Link estimate',navigator.connection.effectiveType);
+  });
+  const probe=document.getElementById('probe'),probeData=document.getElementById('probe-data'),graph=document.getElementById('probe-graph');
+  probe.addEventListener('click',async()=>{
+    probe.disabled=true;probe.textContent='Measuring…';probeData.replaceChildren();graph.replaceChildren();graph.hidden=true;
+    const samples=[];let failures=0;
+    for(let i=0;i<5;i++){
+      const c=new AbortController(),timeout=setTimeout(()=>c.abort(),2500),start=performance.now();
+      try{
+        const r=await fetch('https://blane-exposure.maher-blane.workers.dev/health',{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:c.signal});
+        if(!r.ok)throw Error('HTTP');await r.json();samples.push(Math.round(performance.now()-start));
+      }catch{failures++;samples.push(null);}finally{clearTimeout(timeout);}
+    }
+    const ok=samples.filter(Number.isFinite),sorted=[...ok].sort((a,b)=>a-b);
+    row(probeData,'Responses',ok.length+'/5');
+    if(ok.length){
+      const middle=Math.floor(sorted.length/2),median=sorted.length%2?sorted[middle]:Math.round((sorted[middle-1]+sorted[middle])/2);
+      row(probeData,'HTTP median',median+' ms');
+      row(probeData,'Min / max',sorted[0]+' / '+sorted[sorted.length-1]+' ms');
+      row(probeData,'Variation',sorted[sorted.length-1]-sorted[0]+' ms (range)');
+      const max=Math.max(1,...ok),ns='http://www.w3.org/2000/svg';
+      samples.forEach((ms,i)=>{const bar=document.createElementNS(ns,'rect');const height=ms===null?2:Math.max(3,ms/max*45);bar.setAttribute('x',String(12+i*59));bar.setAttribute('y',String(48-height));bar.setAttribute('width','35');bar.setAttribute('height',String(height));bar.setAttribute('rx','2');bar.setAttribute('fill',ms===null?'#e1b383':'#b9d8c6');graph.append(bar);const t=document.createElementNS(ns,'text');t.setAttribute('x',String(29.5+i*59));t.setAttribute('y','64');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','10');t.setAttribute('fill','#a4aaa7');t.textContent=ms===null?'fail':ms+'ms';graph.append(t);});graph.hidden=false;
+    }
+    if(failures)row(probeData,'HTTP failures',String(failures));
+    probe.textContent='Measure again';probe.disabled=false;
+  });
   lookup.addEventListener('click',async()=>{
     lookup.disabled=true;status.textContent='Looking up your connection…';
     result.replaceChildren();
@@ -139,6 +178,7 @@
       const optional=(dl,label,v)=>{if(typeof v==='string'&&v.trim())row(dl,label,v);};
       const net=group('01 / Network');
       row(net,'Public IP',data.ip);
+      row(net,'Address family',data.ip.includes(':')?'IPv6':'IPv4');
       optional(net,'IP location',[data.city,data.region,data.country].filter(Boolean).join(', '));
       optional(net,'Owner',data.company);
       optional(net,'Reverse DNS',data.hostname);
@@ -151,6 +191,12 @@
       optional(net,'Network type',data.network_type);
       const rpki={valid:'Valid origin',invalid_asn:'Origin mismatch',invalid_length:'Prefix length mismatch',unknown:'No ROA found'};
       if(data.route){row(net,'RPKI',rpki[data.rpki]||'Unavailable');if(data.rpki==='valid')net.lastElementChild.className='good';else if(data.rpki==='invalid_asn'||data.rpki==='invalid_length')net.lastElementChild.className='warn';}
+      const v=data.route_visibility;
+      if(Number.isInteger(v?.seeing)&&Number.isInteger(v?.total)&&v.total>0){
+        row(net,'RIS visibility',v.seeing+'/'+v.total+' peers ('+Math.round(v.seeing/v.total*100)+'%)');
+        optional(net,'First observed',typeof v.first_seen==='string'?v.first_seen.slice(0,10):null);
+        optional(net,'Last observed',typeof v.last_seen==='string'?v.last_seen.slice(0,10):null);
+      }
       const tr=data.transport||{};
       if(Object.values(tr).some(v=>v!==null&&v!==undefined)){
         const link=group('02 / Live transport');
