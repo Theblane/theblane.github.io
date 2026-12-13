@@ -144,7 +144,7 @@
   });
   const probe=document.getElementById('probe'),probeData=document.getElementById('probe-data'),graph=document.getElementById('probe-graph');
   probe.addEventListener('click',async()=>{
-    probe.disabled=true;probe.textContent='Measuring…';probeData.replaceChildren();graph.replaceChildren();graph.hidden=true;
+    probe.disabled=true;probe.textContent='Measuring…';probeData.replaceChildren();graph.replaceChildren();graph.setAttribute('hidden','');
     const samples=[];let failures=0;
     for(let i=0;i<5;i++){
       const c=new AbortController(),timeout=setTimeout(()=>c.abort(),2500),start=performance.now();
@@ -161,7 +161,7 @@
       row(probeData,'Min / max',sorted[0]+' / '+sorted[sorted.length-1]+' ms');
       row(probeData,'Variation',sorted[sorted.length-1]-sorted[0]+' ms (range)');
       const max=Math.max(1,...ok),ns='http://www.w3.org/2000/svg';
-      samples.forEach((ms,i)=>{const bar=document.createElementNS(ns,'rect');const height=ms===null?2:Math.max(3,ms/max*45);bar.setAttribute('x',String(12+i*59));bar.setAttribute('y',String(48-height));bar.setAttribute('width','35');bar.setAttribute('height',String(height));bar.setAttribute('rx','2');bar.setAttribute('fill',ms===null?'#e1b383':'#b9d8c6');graph.append(bar);const t=document.createElementNS(ns,'text');t.setAttribute('x',String(29.5+i*59));t.setAttribute('y','64');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','10');t.setAttribute('fill','#a4aaa7');t.textContent=ms===null?'fail':ms+'ms';graph.append(t);});graph.hidden=false;
+      samples.forEach((ms,i)=>{const bar=document.createElementNS(ns,'rect');const height=ms===null?2:Math.max(3,ms/max*45);bar.setAttribute('x',String(12+i*59));bar.setAttribute('y',String(48-height));bar.setAttribute('width','35');bar.setAttribute('height',String(height));bar.setAttribute('rx','2');bar.setAttribute('fill',ms===null?'#e1b383':'#b9d8c6');graph.append(bar);const t=document.createElementNS(ns,'text');t.setAttribute('x',String(29.5+i*59));t.setAttribute('y','64');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','10');t.setAttribute('fill','#a4aaa7');t.textContent=ms===null?'fail':ms+'ms';graph.append(t);});graph.removeAttribute('hidden');
     }
     if(failures)row(probeData,'HTTP failures',String(failures));
     probe.textContent='Measure again';probe.disabled=false;
