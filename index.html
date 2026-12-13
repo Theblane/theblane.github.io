@@ -15,6 +15,17 @@
 a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:hover,summary:hover{color:var(--fg)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.footprint{margin-top:10px;font:12px/1.6 var(--mono)}.footprint>summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-block;padding:10px 0}.footprint>summary::-webkit-details-marker{display:none}.footprint>summary::after{content:" +"}.footprint[open]>summary::after{content:" −"}.footprint-content{padding:8px 0 4px}.data{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 12px;margin:0 0 14px;overflow-wrap:anywhere}.data dt{color:var(--muted)}.data dd{margin:0}.data dd.good{color:var(--accent)}.data dd.warn{color:#9a5423}.note{font-size:11px;color:var(--muted);margin:7px 0 12px;max-width:550px}button{font:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 12px;min-height:40px;cursor:pointer}button:disabled{opacity:.6;cursor:default}#network-result{margin-top:9px}#network-result:empty,#status:empty,#probe-data:empty{display:none}#status{font-size:11px;color:var(--muted);margin:8px 0}.report-heading{font:600 11px/1.5 var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 7px}.report-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}.report-links a{font-size:11px}.local-report{border-top:1px solid var(--line);margin-top:15px}.more{margin:8px 0}.more summary{cursor:pointer;color:var(--muted);font-size:11px;padding:5px 0}.more[open] summary{margin-bottom:8px}.diagnostic-actions{margin:8px 0 12px}.diagnostic-actions button{font-size:11px}#probe-graph{width:min(100%,300px);height:auto;margin:0 0 10px}#probe-graph[hidden]{display:none}
 @media(max-width:560px){main{width:calc(100% - 40px);padding-top:44px}.profile{grid-template-columns:minmax(0,1fr) 96px;gap:14px;margin-bottom:30px}h1{font-size:clamp(2rem,7vw,3.3rem)}.headline{font-size:13px;line-height:1.5}.social{gap:12px;margin-top:10px}.headline{margin-top:10px}.portrait span{font-size:24px}.profile-section{grid-template-columns:1fr;gap:8px;padding:17px 0}.profile-section>h2{margin:0}.education{gap:16px}.coursework{font-size:12px}.data{grid-template-columns:91px minmax(0,1fr);gap:4px 10px}}@media(max-width:340px){.profile{grid-template-columns:1fr 72px}.social{gap:8px}.headline{font-size:12px}}
 @media print{body{background:white}.footprint{display:none}}
+
+.compact-education{list-style:none;padding:0;margin:0;gap:9px}
+.compact-education li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:baseline;font-size:14px}
+.degree-abbr{color:var(--muted);font:12px/1.65 var(--mono)}
+.bio-clue{padding:18px 0}
+.security-demo{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+.security-demo>h2{margin:0;font-size:18px;line-height:1.4;letter-spacing:-.025em;font-weight:600;color:var(--fg)}
+.security-demo .footprint{margin-top:5px}
+.security-demo .footprint>summary{color:var(--accent);font-size:12px}
+@media(max-width:560px){.compact-education li{font-size:13px;grid-template-columns:60px minmax(0,1fr)}.security-demo{margin-top:20px;padding-top:18px}}
+@media print{.security-demo{display:none}}
 </style>
 </head>
 <body>
@@ -36,17 +47,17 @@ a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:ho
 </section>
 <section class="profile-section" aria-labelledby="education-heading">
   <h2 id="education-heading">Education</h2>
-  <div class="education">
-    <article><h3>University of Pennsylvania</h3><p class="degree">Master of Applied Science in Computer Science</p>
-    <p class="coursework">Medical Image Analysis · Imaging Informatics · Algorithms and Computation · Cloud Technologies Practicum · Wireless Communications for Mobile Networks and IoT</p></article>
-    <article><h3>Embry-Riddle Aeronautical University</h3><p class="degree">B.S., Unmanned Systems Applications</p>
-    <p class="coursework"><span class="topic-label">Program focus:</span> Autonomy · Unmanned Systems Networking · Ground and Maritime Systems · Human Factors</p></article>
-    <article><h3>Luther College</h3><p class="degree">B.A., Business Administration</p></article>
-  </div>
+  <ul class="education compact-education">
+    <li><span class="degree-abbr" title="Master of Applied Science in Computer Science">MAS-CS</span><span>University of Pennsylvania</span></li>
+    <li><span class="degree-abbr" title="Bachelor of Science in Unmanned Systems Applications">B.S.</span><span>Embry-Riddle Aeronautical University</span></li>
+    <li><span class="degree-abbr" title="Bachelor of Arts in Business Administration">B.A.</span><span>Luther College</span></li>
+  </ul>
 </section>
 <section class="bio-clue" aria-labelledby="bio-heading"><h2 id="bio-heading">Bio <span aria-hidden="true">→</span> <span class="clue">Inspect</span></h2></section>
+<section class="security-demo" aria-labelledby="security-heading">
+<h2 id="security-heading">Security in Practice</h2>
 <details class="footprint" id="footprint">
-<summary>your digital exposure</summary>
+<summary>See what your connection reveals</summary>
 <div class="footprint-content">
 <button type="button" id="lookup">Inspect my connection ↗</button>
 <p class="note consent">IP lookup via Cloudflare + ipapi.is; route check via RIPE NCC. <a href="https://ipapi.is/privacy.html">Privacy</a></p>
@@ -62,6 +73,7 @@ a,button,summary{color:var(--accent);text-underline-offset:3px}a:hover,button:ho
 <noscript>JavaScript required.</noscript>
 </div>
 </details>
+</section>
 </main>
 
 <!--
